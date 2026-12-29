@@ -110,3 +110,17 @@ dialog::backdrop{background:rgba(6,7,8,.88)}
 .one>div{grid-column:span 2}.one .cover{margin:0}
 @media(max-width:900px){.three{grid-template-columns:repeat(3,1fr)}.one>div{grid-column:1}.side.one>div{grid-column:1}}
 @media(max-width:700px){.three{grid-template-columns:repeat(2,1fr)}.play{font-size:.8125rem;padding:8px 10px}#construction .designs,#swim .designs{grid-template-columns:repeat(2,1fr)}.side.one{grid-template-columns:1fr}.one .cover{max-width:300px}}
+
+/* Career map */
+.map{display:grid;grid-template-columns:minmax(0,1fr) clamp(90px,12vw,190px) minmax(230px,300px);margin-top:48px}
+.lanes{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.lane{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:28px;align-items:center;background:#1a1d20;border-radius:14px;padding:22px 26px;transition:background .3s,opacity .3s;outline-offset:3px}
+.lane h3{font-size:1.45rem}.lane div p{color:var(--soft);margin-top:6px;line-height:1.45}.lane ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}.lane ul b{display:block;line-height:1.35}.lane ul span{color:var(--soft);font-size:.9375rem}
+.map:has(.lane:hover) .lane:not(:hover){opacity:.4}.lane:hover{background:#20302f}
+.flow{width:100%;height:100%;overflow:visible}.flow path{fill:none;stroke:var(--teal);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.3s cubic-bezier(.6,0,.2,1),opacity .3s,stroke-width .3s}
+.seen .flow path{stroke-dashoffset:0}.flow.pick path{opacity:.2}.flow.pick path.on{opacity:1;stroke-width:6}
+.now{align-self:center;background:var(--teal);color:#0c1413;border-radius:16px;padding:30px 28px}.now .when{font:700 2.6rem/1 Grotesk}.now h3{margin-top:24px;font-size:1.35rem}.now h3+p{margin-top:4px}
+.now .live{margin-top:24px;font-weight:700;line-height:1.45}
+#about .tools{margin:clamp(48px,6vw,80px) 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px clamp(32px,6vw,96px)}
+@media(max-width:900px){.map{grid-template-columns:1fr}.flow{height:70px}.lane{grid-template-columns:1fr;gap:16px;padding:20px}#about .tools{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.flow path{stroke-dashoffset:0}}
