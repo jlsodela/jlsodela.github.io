@@ -144,3 +144,4 @@ dialog::backdrop{background:rgba(6,7,8,.88)}
 @media(max-width:900px){.how ol{border-bottom:0;gap:0}.how li,.how li:nth-child(n){min-height:0;border-top:0;padding:16px 0 20px 22px}}
 .clip{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:14px;border:1px solid var(--line);margin-bottom:20px}.clip.wide{aspect-ratio:16/9;margin:32px 0 0}.one .clip{margin:0}
 @media(max-width:700px){.one .clip{max-width:300px}}
+body{overflow-x:clip}
