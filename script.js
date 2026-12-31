@@ -11,17 +11,9 @@ document.querySelectorAll('[data-image]').forEach(b => b.addEventListener('click
   box.showModal();
   box.scrollTop = 0;
 }));
-document.querySelectorAll('[data-video]').forEach(b => b.addEventListener('click', () => {
-  const v = document.createElement('video');
-  Object.assign(v, { src: `assets/video/${b.dataset.video}.mp4`, controls: true, playsInline: true, poster: b.querySelector('img').src });
-  $('#playerTitle').textContent = b.dataset.title;
-  stage.replaceChildren(v);
-  box.showModal();
-  v.play().catch(() => {});
-}));
 $('#close').addEventListener('click', () => box.close());
 box.addEventListener('click', e => { if (e.target === box) box.close(); });
-box.addEventListener('close', () => { stage.querySelector('video')?.pause(); stage.replaceChildren(); });
+box.addEventListener('close', () => { stage.replaceChildren(); });
 $('#copy').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText('jlsodela@gmail.com'); $('#copied').textContent = 'Email address copied.'; }
   catch { $('#copied').textContent = 'Copy did not work. The address is jlsodela@gmail.com'; }
@@ -35,3 +27,9 @@ const y=r.top+r.height/2-s.top,e=n.top+n.height/2-s.top+(i-1.5)*14;return `<path
 draw();document.fonts.ready.then(draw);addEventListener('resize',draw);
 lanes.forEach((l,i)=>{const on=()=>{svg.classList.add('pick');svg.children[i].classList.add('on')},off=()=>{svg.classList.remove('pick');[...svg.children].forEach(p=>p.classList.remove('on'))};l.addEventListener('mouseenter',on);l.addEventListener('mouseleave',off)});
 new IntersectionObserver(([e])=>e.isIntersecting&&map.classList.add('seen'),{threshold:.3}).observe(now);
+
+// Videos: short ones play silently while in view; only one plays with sound.
+const clips=[...document.querySelectorAll('.clip')],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){const seen=new IntersectionObserver(es=>es.forEach(({target:v,isIntersecting:i})=>{if(i&&!v.dataset.held)v.play().catch(()=>{});else if(!i&&!v.paused&&v.muted){v.dataset.auto='away';v.pause()}}),{threshold:.5});clips.filter(v=>'auto' in v.dataset).forEach(v=>{seen.observe(v);v.addEventListener('pause',()=>{if(v.dataset.auto==='away')v.dataset.auto='';else if(!v.ended)v.dataset.held=1});v.addEventListener('play',()=>delete v.dataset.held)})}
+const solo=v=>{if(!v.paused&&!v.muted)clips.forEach(o=>{if(o!==v&&!o.paused&&!o.muted)o.pause()})};
+clips.forEach(v=>['play','volumechange'].forEach(e=>v.addEventListener(e,()=>solo(v))));
