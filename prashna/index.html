@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Luke for Prashna</title>
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(inter-400.woff2) format("woff2")}
+@font-face{font-family:Inter;font-weight:700;src:url(inter-700.woff2) format("woff2")}
+:root{--k:#1e2322;--p:#fbfaf8;--r:#a41e34;--y:#f4b223;--pad:clamp(22px,6vw,110px)}
+*{box-sizing:border-box;margin:0}html{background:var(--p)}body{font:400 clamp(17px,1.25vw,21px)/1.5 Inter,sans-serif;color:var(--k);overflow-x:clip}
+h1,h2,.big{font-weight:700;letter-spacing:-.05em;line-height:1.03}h2{font-size:clamp(36px,4.9vw,86px)}img{display:block}a{color:inherit}
+.pin{position:relative}.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.go{display:inline-block;margin-top:1.3em;font-weight:700;text-underline-offset:5px;text-decoration-thickness:2px}a:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#home{position:fixed;z-index:20;right:var(--pad);top:22px;background:var(--k);color:#fff;font-weight:700;font-size:15px;text-decoration:none;padding:10px 16px;border-radius:8px}
+/* question */
+#why{height:760vh}#why>.stick>*{position:absolute}#mark{inset:0;width:100%;height:100%}#mark path,#mark circle{will-change:transform}
+#face{right:5vw;bottom:-7%;height:90%;width:auto;will-change:transform}#hi{left:var(--pad);top:50%;translate:0 -50%;will-change:transform}#hi h1{font-size:clamp(46px,6.9vw,126px)}#hi h1 span{display:block;overflow:hidden;padding:.04em 0 .2em;margin-bottom:-.2em}#hi h1 i{display:block;font-style:normal;animation:up 1s cubic-bezier(.2,.8,.2,1) both}#hi h1 span:nth-child(2) i{animation-delay:.1s}#hi h1 span:nth-child(3) i{animation-delay:.25s}#hi h1 span:nth-child(4) i{animation-delay:.35s}@keyframes up{from{transform:translateY(120%)}}#hi p{margin-top:28px;max-width:23em}
+#q{left:var(--pad);right:var(--pad);top:12vh}#q p{font-weight:700;margin-bottom:10px;color:var(--r)}#q h2{max-width:12em}
+#clocks{right:var(--pad);top:30vh;display:flex;gap:3.5vw;text-align:center}#clocks svg{width:min(14vw,23vh);display:block}#clocks b{display:block;font-size:1.5em;letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.say{left:var(--pad);top:43vh;width:min(43vw,760px);font-weight:700;font-size:clamp(22px,2.5vw,44px);line-height:1.16;letter-spacing:-.035em}.say em{font-style:normal;color:var(--r)}
+.tk{font-weight:700;font-size:clamp(13px,1vw,17px);white-space:nowrap;top:0;left:0}.tk i{font-style:normal}
+/* card */
+#card{background:var(--k);color:#fff;display:grid;grid-template-columns:1fr auto;gap:6vw;align-items:center;min-height:100vh;padding:12vh var(--pad);position:relative;z-index:2}#card p{max-width:27em;margin-top:22px}#card img{height:min(80vh,900px);width:auto;max-width:100%;will-change:transform}
+/* works */
+#works{height:680vh;background:var(--p);z-index:2}#track{display:flex;height:100%;width:600vw;will-change:transform}.w{width:100vw;height:100%;flex:none;display:grid;grid-template-columns:1fr 1.15fr;gap:5vw;align-items:center;padding:0 var(--pad)}.w .need{font-weight:700;color:var(--r);margin-bottom:.9em}.w .big{font-size:clamp(40px,5.6vw,104px)}.w .big+p{margin-top:22px;max-width:26em}.w small{display:block;font-size:14px;margin-top:14px}
+.v{position:relative;height:74vh;display:flex;gap:2vw;align-items:center;justify-content:center}.v img{min-width:0;max-height:100%;height:auto;will-change:transform;box-shadow:0 20px 46px #1e232238}.v.n1 img{width:min(100%,86vh)}.v.n2 img{width:min(47%,56vh)}.v.n3 img{width:min(31%,40vh)}
+#team{display:grid;gap:0;width:100%;align-content:center;height:100%}#team div{border-bottom:3px dotted #b9ada2;padding:1.9vh 0;font-weight:700;font-size:clamp(20px,2.1vw,38px);letter-spacing:-.03em;will-change:transform}
+/* edit */
+#edit{height:330vh;z-index:2}#edit .stick{background:var(--r);color:#fff}#edit .top{position:absolute;left:var(--pad);top:13vh;right:var(--pad)}#edit .top p{font-weight:700;margin-bottom:8px}
+#long,#short{position:absolute;left:var(--pad);right:var(--pad);top:44vh;font-weight:700;font-size:clamp(25px,3.7vw,64px);line-height:1.22;letter-spacing:-.04em;max-width:17.5em}#short{visibility:hidden;max-width:13em;top:46vh}#long span{display:inline-block;will-change:transform,opacity}#same{position:absolute;left:var(--pad);bottom:9vh;max-width:30em}
+/* path */
+#path{background:var(--p);position:relative;z-index:3;padding:16vh var(--pad)}#path h2{color:var(--r);margin-bottom:6vh}.r{display:grid;grid-template-columns:.8fr 1.5fr 1.5fr;gap:3vw;align-items:baseline;border-bottom:3px dotted #b9ada2;padding:2.5vh 0;will-change:transform}.r b{font-size:clamp(20px,2vw,36px);letter-spacing:-.03em;line-height:1.15}.r span:last-child{color:var(--r);font-weight:700}#path>p{margin-top:5vh;max-width:34em}
+#end{position:relative;z-index:3;background:var(--k);color:#fff;min-height:100vh;display:grid;align-content:center;padding:14vh var(--pad)}#end h2{font-size:clamp(44px,7.2vw,130px);max-width:9em}#end p{max-width:30em;margin:4vh 0;font-size:1.15em}.btn{display:inline-block;background:var(--y);color:var(--k);text-decoration:none;font-weight:700;padding:18px 30px;border-radius:8px;margin:0 12px 12px 0}.btn.lt{background:#fff}
+@media(max-width:800px){#edit br{display:none}.tk i{display:none}.v{align-items:center!important}#home{top:14px;font-size:14px;padding:8px 12px}#face{bottom:-4%;height:50%;right:50%;transform-origin:50% 100%;margin-right:-26.3vh}#hi{top:10vh;translate:none;right:var(--pad)}#hi h1{font-size:12.4vw}#hi p{margin-top:14px}
+#q{top:11vh}#clocks{left:0;right:0;top:37vh;justify-content:center;gap:12vw}#clocks svg{width:min(29vw,16vh)}#clocks b{font-size:1.15em;margin-top:4px}.say{top:60vh;width:auto;right:var(--pad)}
+#card{grid-template-columns:1fr}#card img{height:auto;width:100%}
+.w{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:3vh;padding-top:11vh;padding-bottom:5vh;align-items:start}.w .big{font-size:11.4vw}.w .need{margin-bottom:.4em}.w .big+p{margin-top:10px}.go{margin-top:.6em}.w small{margin-top:6px;font-size:13px}.v{height:100%;min-height:0;align-items:flex-start;gap:3vw}.v.n1 img{width:100%}.v.n2 img{width:min(48%,37vh)}.v.n3 img{width:31%}#team{align-content:start}
+#long{top:40vh}#short{top:42vh}#edit .top{top:12vh}
+.r{grid-template-columns:1fr;gap:2px}}
+@media(prefers-reduced-motion:reduce){#hi h1 i{animation:none}}
+</style></head><body>
+<a id="home" href="https://jlsodela.github.io">My portfolio</a>
+<section class="pin" id="why"><div class="stick">
+<svg id="mark" aria-hidden="true"><path id="ln" fill="none" stroke="#a41e34" stroke-linecap="round" stroke-linejoin="round"/><path id="pole" stroke="#a41e34" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round" fill="none"/><circle id="dot" fill="#f4b223"/></svg>
+<div id="hi"><h1><span><i>You answer</i></span><span><i>“why?”</i></span><span><i>I would love</i></span><span><i>to help.</i></span></h1><p>Hello, Prashna team. I’m Luke. I research, write and design content that makes things easier to understand.</p></div>
+<img id="face" src="luke.webp" alt="John Luke Sodela">
+<div id="q"><p>So I answered one for you</p><h2>Why is Nepal 15 minutes ahead of India?</h2></div>
+<div id="clocks"><div><svg viewBox="-110 -110 220 220"><circle r="103" fill="#fff" stroke="#1e2322" stroke-width="8"/><path d="M0-94V-80M94 0H80M0 94V80M-94 0H-80" stroke="#1e2322" stroke-width="6"/><path id="h1" d="M0 0V-50" stroke="#1e2322" stroke-width="13" stroke-linecap="round"/><path id="m1" d="M0 0V-80" stroke="#1e2322" stroke-width="8" stroke-linecap="round"/><circle r="9" fill="#1e2322"/></svg><b id="t1">0:00</b>India</div><div><svg viewBox="-110 -110 220 220"><circle r="103" fill="#fff" stroke="#1e2322" stroke-width="8"/><path id="gap" fill="#f4b223"/><path d="M0-94V-80M94 0H80M0 94V80M-94 0H-80" stroke="#1e2322" stroke-width="6"/><path id="h2" d="M0 0V-50" stroke="#1e2322" stroke-width="13" stroke-linecap="round"/><path id="m2" d="M0 0V-80" stroke="#a41e34" stroke-width="8" stroke-linecap="round"/><circle r="9" fill="#1e2322"/></svg><b id="t2">0:00</b>Nepal</div></div>
+<p class="say" id="s1">The Earth turns <em>1° every 4 minutes.</em> So every clock belongs to a line on the map.</p>
+<p class="say" id="s2">Nepal’s clock is 5 hours and 45 minutes ahead of UTC. That is 345 minutes.<br><em>345 ÷ 4 = 86.25° East</em></p>
+<p class="say" id="s3">That line passes near Gaurishankar, a mountain about 100 km from Kathmandu.<br><em>Nepal sets its clock by its own mountain.</em></p>
+<span class="tk" id="k0">0°</span><span class="tk" id="k1">India<i> 82.5°</i></span><span class="tk" id="k2">Nepal<i> 86.25°</i></span>
+</div></section>
+<section id="card"><div><h2>Then I made it into one post.</h2><p>I made this sample for you, from the research to the words and the design, with AI helping me. It is only part of my application, and I have not posted it anywhere else.</p><p>Two sources gave different years for when Nepal changed its clock, so I left the year out.</p></div><img src="nepal-clock.webp" width="1080" height="1350" alt="Infographic: Why is Nepal 15 minutes ahead of India?"></section>
+<section class="pin" id="works"><div class="stick"><div id="track">
+<div class="w"><div><p class="need">Accurate research</p><div class="big">20 claims, each with a source</div><p>Before writing about a new housing law, I listed every claim and marked which ones still needed a lawyer’s review.</p><small>Sample for a law firm role, not client work</small><a class="go" href="https://jlsodela.github.io/#campaign">See the research</a></div><div class="v n1"><img src="housing-fact-check.webp" alt="Fact-check log with a source for each claim"></div></div>
+<div class="w"><div><p class="need">Simplifying complex information</p><div class="big">One question, one clear answer</div><p>The same law became a short post that people can understand right away.</p><small>From the same sample campaign</small><a class="go" href="https://jlsodela.github.io/#campaign">See the campaign</a></div><div class="v n2"><img src="housing-carousel.webp" alt="Carousel cover: Renting out rooms in Dubai?"><img src="housing-questions.webp" alt="Can my tenant sublet a room? No."></div></div>
+<div class="w"><div><p class="need">Captions, scripts and posts</p><div class="big">Every video starts with a question</div><p>I planned, wrote and made these for Nehemiah Apex Construction.</p><a class="go" href="https://jlsodela.github.io/#construction">Watch the videos</a></div><div class="v n3"><img src="building-budget.webp" alt="What’s missing from your budget?"><img src="how-fast.webp" alt="Finished in only 6 months?"><img src="inside-the-price.webp" alt="One price. But what’s inside?"></div></div>
+<div class="w"><div><p class="need">Graphics for social media</p><div class="big">Made to stop the scroll</div><p>I design for the topic first, so a place, a law and a brand each get their own look.</p><small>Design samples, not posted yet. The Ifugao picture is an AI image.</small><a class="go" href="https://jlsodela.github.io/#design">See more designs</a></div><div class="v n2"><img src="ifugao-rice-terraces.webp" alt="Ifugao Rice Terraces post"><img src="nine-card-feed.webp" alt="Nine matching social media cards"></div></div>
+<div class="w"><div><p class="need">Infographics and brand content</p><div class="big">Easy to read, easy to recognize</div><p>I turn rules into checklists, and keep every post in the same brand style.</p><small>Design samples, not posted yet</small><a class="go" href="https://jlsodela.github.io/#construction">See the brand set</a></div><div class="v n2"><img src="housing-checklist.webp" alt="Checklist: Is your shared housing ready?"><img src="campaign-set.webp" alt="Six cards and a banner in one brand style"></div></div>
+<div class="w"><div><p class="need">Working with a team</p><div class="big">5+ years of teamwork</div><p>At TTEC, I served international customers and moved up through five roles. I learned to listen first, take feedback, and help others do well.</p></div><div class="v"><div id="team"><div>Customer Service</div><div>Mentor</div><div>Resolution Expert</div><div>Associate Coach</div><div>Operations Supervisor</div></div></div></div>
+</div></div></section>
+<section class="pin" id="edit"><div class="stick"><div class="top"><p>I like your line</p><h2>“Everything you need,<br>nothing you don’t.”</h2></div><p id="long"></p><p id="short"></p><p id="same">I edit the same way. I use AI to work faster, and I check every fact and design myself.</p></div></section>
+<section id="path"><h2>Where I learned it</h2>
+<div class="r"><span>2026 to now</span><b>Likha Construction Corporation</b><span>Marketing Head</span></div>
+<div class="r"><span>2026 to now</span><b>Nehemiah Apex Construction</b><span>Strategic Marketing Partner</span></div>
+<div class="r"><span>2024 to 2025</span><b>Accenture</b><span>Inbound Sales Representative</span></div>
+<div class="r"><span>2024</span><b>Idealcar, Inc</b><span>Multimedia Artist</span></div>
+<div class="r"><span>2024</span><b>DJ Shop PH</b><span>Graphic Designer</span></div>
+<div class="r"><span>2018 to 2024</span><b>TTEC</b><span>Customer Service to Operations Supervisor</span></div>
+</section>
+<section id="end"><h2>Do you have a question for me?</h2><p>I would love to answer it. My full portfolio has the videos, campaigns and designs behind this page.</p><div><a class="btn" href="https://jlsodela.github.io">See my full portfolio</a><a class="btn lt" href="mailto:jlsodela@gmail.com">Email me</a></div><p style="font-size:1em;margin-bottom:0"><b>John Luke Sodela</b><br>jlsodela@gmail.com</p></section>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)],C=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),R=(p,a,b)=>{const x=C((p-a)/(b-a));return x*x*(3-2*x)},M=(a,b,x)=>a+(b-a)*x,small=()=>innerWidth<=800,still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// question mark as a chain of turning angles, so it can straighten into a line
+const N=150,A=[],D=Math.PI/180;{const arc=Math.PI*232/180,back=.75*Math.PI*52/180,stem=.5,T=arc+back+stem;for(let i=0;i<N;i++){const s=(i+.5)/N*T;A.push(s<arc?-92*D+s:s<arc+back?140*D-(s-arc)/.75:88*D)}A.len=T}
+const peak=[[-10,0],[-7.5,.24],[-5.6,.2],[-2.6,.72],[-1.2,.66],[0,1],[1.5,.78],[2.6,.86],[5,.36],[6.8,.4],[9.2,0]];
+const rise=d=>{for(let i=1;i<peak.length;i++)if(d<=peak[i][0]&&d>=peak[i-1][0]){const a=peak[i-1],b=peak[i];return M(a[1],b[1],(d-a[0])/(b[0]-a[0]))}return 0};
+const show=(e,a,dy=34)=>{e.style.opacity=a;e.style.visibility=a>.01?'visible':'hidden';e.style.transform=`translateY(${(1-a)*dy}px)`};
+const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
+const F={
+why(p){const W=innerWidth,H=$('#why .stick').clientHeight,m=small(),pad=$('#hi').offsetLeft,out=R(p,.06,.17);
+$('#hi').style.transform=`translateX(${-out*W*1.1}px)`;$('#face').style.transform=m?`translateY(${out*H*.6}px)`:`translateX(${out*W*.7}px)`;
+const u=R(p,.1,.27),r=m?W*.25:Math.min(H*.25,W*.17),y1=H*(m?.9:.87),L0=A.len*r,L1=W-2*pad,L=M(L0,L1,R(p,.14,.27)),x0=M(m?W*.5-r*.95:W*.755-r,pad,R(p,.1,.2)),y0=M(m?H*.66:H*.36,y1,u),up=R(p,.68,.79),mh=H*(m?.1:.17);
+let x=x0,y=y0,d=`M${x.toFixed(1)} ${y.toFixed(1)}`,tail;for(let i=0;i<N;i++){const t=A[i]*(1-u);x+=Math.cos(t)*L/N;y+=Math.sin(t)*L/N;const g=(x-pad)/L1*100-86.25,o=up?rise(g)*mh*up:0;d+=`L${x.toFixed(1)} ${(y-o).toFixed(1)}`}
+const ln=$('#ln');ln.setAttribute('d',d);ln.setAttribute('stroke-width',M(r*.46,m?5:7,u));
+const go=C((p-.34)/(.62-.34)),deg=86.25*(go*go*(3-2*go)),min=deg*4,X=g=>pad+g/100*L1,dot=$('#dot'),dx=M(x,X(0),R(p,.13,.27)),dy=M(y+r*.58,y1,R(p,.13,.27));
+dot.setAttribute('cx',p<.3?dx:X(deg));dot.setAttribute('cy',(p<.3?dy:y1)-up*mh);dot.setAttribute('r',M(r*.27,m?9:13,R(p,.13,.27)));
+const pl=R(p,.62,.68)*(1-up);$('#pole').setAttribute('d',pl?`M${X(86.25)} ${y1}V${y1-pl*mh*1.1}`:'');
+show($('#q'),R(p,.24,.31));show($('#clocks'),R(p,.28,.34));
+const a=Math.min(min,330),b=min;[[1,a],[2,b]].forEach(([k,t])=>{$('#h'+k).setAttribute('transform',`rotate(${t/2})`);$('#m'+k).setAttribute('transform',`rotate(${t*6%360})`);$('#t'+k).textContent=clock(t+.01)});
+const e=C(b-330,0,15)*6*D;$('#gap').setAttribute('d',e?`M0 0L0 96A96 96 0 0 1 ${-Math.sin(e)*96} ${Math.cos(e)*96}Z`:'');
+show($('#s1'),R(p,.32,.37)*(1-R(p,.5,.53)),20);show($('#s2'),R(p,.54,.59)*(1-R(p,.68,.71)),20);show($('#s3'),R(p,.73,.79),20);
+const ty=y1+(m?10:16),put=(q,x,al,on)=>{const t=$(q);t.style.opacity=on;t.style.transform=`translate(${x}px,${ty}px) translateX(${al}%)`};put('#k0',X(0),0,R(p,.28,.33));put('#k1',X(82.5)-(m?3:0),m?-100:-92,deg>=82.4?1:0);put('#k2',X(86.25)-(m?6:0),0,R(p,.6,.64))},
+works(p){const q=C((p-.04)/.92),n=5,f=q*n,i=Math.min(n-1,Math.floor(f)),h=f-i,z=i+R(h,.25,1),W=innerWidth;$('#track').style.transform=`translateX(${-z*W}px)`;
+$$('.w').forEach((e,k)=>{const c=C(k-z,-1,1);e.querySelectorAll('.v img').forEach((g,j)=>g.style.transform=`translate(${c*W*(.1+j*.16)}px,${(j%2?1:-1)*Math.abs(c)*30}px) rotate(${c*(5+j*3)}deg)`)});
+$$('#team div').forEach((g,j)=>g.style.transform=`translateX(${C(5-z,0,1)*(30+j*26)}vw)`)},
+edit(p){if(!K.length)return;const f=R(p,.2,.42),g=R(p,.42,.66);K.forEach(k=>{if(k.keep){k.e.style.transform=`translate(${k.x*g}px,${k.y*g}px)`;const w=p>.42?k.b:k.a;if(k.e.textContent!=w)k.e.textContent=w}else{k.e.style.opacity=p<.42?1-f*.78:.22*(1-R(p,.42,.5))}});show($('#same'),R(p,.68,.8))}};
+// editing: words that stay slide together
+let K=[];const fin=w=>({make:'Make','understand,':'understand.',say:'Say'})[w]||w;const txt='When we want to *make *a *complicated *topic much more *easy *to *understand, I think that it is usually best if we *say *only *what *people really do *need.';
+function words(){const l=$('#long'),s=$('#short');l.innerHTML=txt.split(' ').map(w=>`<span${w[0]=='*'?' class="k"':''}>${w.replace('*','')}</span>`).join(' ');s.innerHTML=txt.split(' ').filter(w=>w[0]=='*').map(w=>`<span style="display:inline-block">${fin(w.slice(1))}</span>`).join(' ');
+const t=[...s.children];let i=0;K=[...l.children].map(e=>{if(!e.className)return{e};const a=e.getBoundingClientRect(),b=t[i++].getBoundingClientRect();return{e,keep:1,a:e.textContent,b:fin(e.textContent),x:b.left-a.left,y:b.top-a.top}})}
+function more(H){const c=$('#card img'),r=c.parentNode.getBoundingClientRect();if(r.top<H&&r.bottom>0){const x=R((H-r.top)/H,.1,1);c.style.transform=`translateY(${(1-x)*120}px) rotate(${(1-x)*7}deg)`}
+$$('.r').forEach(e=>{const t=e.parentNode.offsetTop+e.offsetTop-y,x=R((H-t)/H,.02,.3);e.style.transform=`translateX(${(1-x)*16}vw)`;e.style.opacity=x})}
+let y=scrollY,last=-1;
+function draw(){if(Math.abs(y-last)<.05)return;last=y;const H=innerHeight;for(const k in F){const e=$('#'+k),t=e.offsetTop,n=e.offsetHeight-H;if(y>t-H*1.5&&y<t+n+H)F[k](C((y-t)/n))}more(H)}
+(function loop(){y+=(scrollY-y)*(still?1:.14);if(Math.abs(scrollY-y)<.3)y=scrollY;draw();requestAnimationFrame(loop)})();
+const redo=()=>{words();last=-1};addEventListener('resize',redo);addEventListener('load',redo);document.fonts.ready.then(redo);
+</script></body></html>
